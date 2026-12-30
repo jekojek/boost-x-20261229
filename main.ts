@@ -12,6 +12,7 @@ if (!Array.isArray(posts) || posts.length < 1 || posts.length > 4) {
   process.exit(1);
 }
 const seen = new Set<string>();
+const seenIds = new Set<string>();
 let account = "";
 let lastId = 0n;
 for (const p of posts) {
@@ -23,6 +24,8 @@ for (const p of posts) {
   if (m[1].toLowerCase() !== account) { console.error("posts must be one account"); process.exit(1); }
   if (seen.has(p)) { console.error("duplicate post"); process.exit(1); }
   seen.add(p);
+  if (seenIds.has(m[2])) { console.error("duplicate status id: " + m[2]); process.exit(1); }
+  seenIds.add(m[2]);
   const id = BigInt(m[2]);
   if (id <= lastId) { console.error("status ids must ascend"); process.exit(1); }
   lastId = id;
